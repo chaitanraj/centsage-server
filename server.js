@@ -9,12 +9,12 @@ const port = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
-// Health check
+// Health check for render
 app.get('/health', (req, res) => {
   res.send(`Server running on port ${port}`);
 });
 
-// Get all tasks
+
 app.get('/api/tasks', async (req, res) => {
   try {
     const tasks = await prisma.task.findMany({
@@ -26,7 +26,6 @@ app.get('/api/tasks', async (req, res) => {
   }
 });
 
-// Create a task
 app.post('/api/tasks', async (req, res) => {
   const { title } = req.body;
   try {
@@ -39,12 +38,12 @@ app.post('/api/tasks', async (req, res) => {
   }
 });
 
-// Toggle complete
+
 app.put('/api/tasks/:id', async (req, res) => {
   const { id } = req.params;
 
   try {
-    // 1. Get existing task
+ 
     const existing = await prisma.task.findUnique({
       where: { id: Number(id) },
     });
@@ -53,7 +52,7 @@ app.put('/api/tasks/:id', async (req, res) => {
       return res.status(404).json({ error: "Task not found" });
     }
 
-    // 2. Toggle the completed value
+ 
     const updated = await prisma.task.update({
       where: { id: Number(id) },
       data: { completed: !existing.completed },
@@ -68,8 +67,6 @@ app.put('/api/tasks/:id', async (req, res) => {
 });
 
 
-
-// Delete a task
 app.delete('/api/tasks/:id', async (req, res) => {
   const { id } = req.params;
   try {
